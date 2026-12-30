@@ -1,11 +1,21 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <title>Expense Tracker</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; max-width: 600px; margin: 40px auto; padding: 20px; }
+        h1 { text-align: center; color: #222; }
+        form { background: white; padding: 20px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
+        input, button { padding: 10px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; }
+        button { background: #2563eb; color: white; border: none; cursor: pointer; }
+        h3 { background: #dbeafe; padding: 15px; border-radius: 10px; text-align: center; }
+        ul { list-style: none; padding: 0; }
+        li { background: white; padding: 12px; margin: 8px 0; border-radius: 8px; display: flex; justify-content: space-between; }
+        a { color: red; text-decoration: none; font-weight: bold; }
+    </style>
 </head>
 <body>
     <h1>Mera Expense Tracker</h1>
-    
     <form method="POST" action="/add">
         <input type="number" name="amount" placeholder="Amount" required>
         <input type="text" name="category" placeholder="Category - Khana, Travel" required>
@@ -13,12 +23,13 @@
         <button type="submit">Add Expense</button>
     </form>
     <h3>Total Kharcha: Rs {{ total }}</h3>
-        <h2>Mere Kharchay</h2>
+    <h2>Mere Kharchay</h2>
     <ul>
     {% for e in expenses %}
-        <li>{{ e['date'] }} - {{ e['category'] }} : Rs {{ e['amount'] }} 
-    <a href="/delete/{{ e['id'] }}">Delete</a>
-</li>
+        <li>
+            <span>{{ e['date'] }} - {{ e['category'] }} : Rs {{ e['amount'] }}</span>
+            <a href="/delete/{{ e['id'] }}">Delete</a>
+        </li>
     {% endfor %}
     </ul>
 </body>
